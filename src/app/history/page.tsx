@@ -19,9 +19,20 @@ export default function HistoryPage() {
   const { history } = useAppStore();
 
   const sorted = [...history].sort((a, b) => a.timestamp - b.timestamp);
+  
+  // To fix 1970 dates: if the timestamp is an "uptime" (< 1 billion), we calculate its real time
+  // by assuming the most recent uptime happened right now.
+  const nowMs = Date.now();
+  const maxUptime = Math.max(0, ...sorted.filter(h => h.timestamp < 1000000000).map(h => h.timestamp));
+  const getRealDate = (ts: number) => {
+    if (!ts) return new Date();
+    if (ts > 1000000000) return new Date(ts * 1000);
+    return new Date(nowMs - ((maxUptime - ts) * 1000));
+  };
+
   const data = sorted.map((h, i) => ({
     idx: i + 1,
-    time: h.timestamp ? new Date(h.timestamp * 1000).toLocaleTimeString() : String(i + 1),
+    time: h.timestamp ? getRealDate(h.timestamp).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" }) : String(i + 1),
     temp: parseFloat(String(h.temperature || 0)),
     hum:  parseFloat(String(h.humidity || 0)),
     co:   parseFloat(String(h.co_ppm || 0)),
@@ -39,9 +50,14 @@ export default function HistoryPage() {
   // Download CSV
   function downloadCSV() {
     const cols = ["time","temperature","humidity","co_ppm","aqi_ppm","pm1_0","pm2_5","pm10"];
-    const rows = sorted.map(h =>
-      cols.map(k => h[k as keyof typeof h] ?? "").join(",")
-    );
+    const rows = sorted.map(h => {
+      let dateStr = "";
+      if (h.timestamp) {
+        const dt = getRealDate(h.timestamp);
+        dateStr = `"${dt.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}"`;
+      }
+      return cols.map(k => k === "time" ? dateStr : (h[k as keyof typeof h] ?? "")).join(",")
+    });
     const csv = [cols.join(","), ...rows].join("\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));

@@ -150,10 +150,19 @@ export default function DashboardPage() {
               {history.length === 0 ? (
                 <tr><td colSpan={10} style={{ textAlign: "center", padding: "28px", color: "var(--muted)" }}>Waiting for data…</td></tr>
               ) : (
-                [...history].reverse().slice(0, 15).map((r, i) => {
-                  const ac = classifyAQI(parseFloat(String(r.aqi_ppm)) || 0);
-                  const t = r.timestamp ? new Date(r.timestamp * 1000).toLocaleTimeString() : "—";
-                  return (
+                (() => {
+                  const nowMs = Date.now();
+                  const maxUptime = Math.max(0, ...history.filter(h => h.timestamp < 1000000000).map(h => h.timestamp));
+                  const getRealDate = (ts: number) => {
+                    if (!ts) return new Date();
+                    if (ts > 1000000000) return new Date(ts * 1000);
+                    return new Date(nowMs - ((maxUptime - ts) * 1000));
+                  };
+
+                  return [...history].reverse().slice(0, 15).map((r, i) => {
+                    const ac = classifyAQI(parseFloat(String(r.aqi_ppm)) || 0);
+                    const t = r.timestamp ? getRealDate(r.timestamp).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" }) : "—";
+                    return (
                     <tr key={r.id}
                       style={{ borderBottom: "1px solid var(--border)", transition: "background 0.15s" }}
                       onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)"}
@@ -178,7 +187,8 @@ export default function DashboardPage() {
                       </td>
                     </tr>
                   );
-                })
+                  });
+                })()
               )}
             </tbody>
           </table>
