@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  LayoutDashboard, Map, History, Brain, User, Wind, X, ChevronLeft, ChevronRight
+  LayoutDashboard, Map, History, Brain, User, Wind, X, ChevronLeft, ChevronRight, Navigation
 } from "lucide-react";
 import { useAppStore } from "@/store/appStore";
 
 const NAV = [
   { href: "/",          label: "Dashboard",  icon: LayoutDashboard },
   { href: "/map",       label: "Live Map",   icon: Map },
+  { href: "/routes",    label: "Routes",     icon: Navigation },
   { href: "/history",   label: "History",    icon: History },
   { href: "/ai",        label: "AI Insights",icon: Brain },
   { href: "/profile",   label: "Profile",    icon: User },

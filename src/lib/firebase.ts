@@ -4,13 +4,13 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAAZpoBrk07gFNK1wWIJ8OgM0CJGWBqE0Q",
-  authDomain: "airsense-ac71e.firebaseapp.com",
-  databaseURL: "https://airsense-ac71e-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "airsense-ac71e",
-  storageBucket: "airsense-ac71e.firebasestorage.app",
-  messagingSenderId: "71610034763",
-  appId: "1:71610034763:web:d16879e16b7ccf28c77bce"
+  apiKey: "",
+  authDomain: "",
+  databaseURL: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: "
 };
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];

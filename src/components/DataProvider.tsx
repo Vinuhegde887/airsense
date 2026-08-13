@@ -57,8 +57,8 @@ export default function DataProvider({ children }: { children: React.ReactNode }
 
     fetch(`/api/weather?lat=${lat}&lon=${lon}`)
       .then((r) => r.json())
-      .then((w: WeatherData) => {
-        if (!w.error) setWeather(w);
+      .then((w) => {
+        if (w && !w.error) setWeather(w as WeatherData);
       })
       .catch(() => {});
   // eslint-disable-next-line react-hooks/exhaustive-deps

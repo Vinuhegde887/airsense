@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { SensorReading, HistoryEntry, UserProfile, WeatherData, AIInsight } from "@/lib/types";
+import { SensorNode } from "@/lib/routeRisk";
 
 interface AppState {
   // Sensor data
@@ -21,6 +22,10 @@ interface AppState {
   sidebarOpen: boolean;
   activePage: string;
 
+  // Simulation
+  simulationEnabled: boolean;
+  simulatedNodes: SensorNode[];
+
   // Actions
   setLatest: (data: SensorReading) => void;
   setHistory: (data: HistoryEntry[]) => void;
@@ -31,6 +36,8 @@ interface AppState {
   setUser: (u: UserProfile | null) => void;
   setSidebarOpen: (v: boolean) => void;
   setActivePage: (p: string) => void;
+  setSimulationEnabled: (v: boolean) => void;
+  setSimulatedNodes: (nodes: SensorNode[]) => void;
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -43,6 +50,8 @@ export const useAppStore = create<AppState>((set) => ({
   user: null,
   sidebarOpen: true,
   activePage: "dashboard",
+  simulationEnabled: false,
+  simulatedNodes: [],
 
   setLatest:      (data) => set({ latest: data }),
   setHistory:     (data) => set({ history: data }),
@@ -53,4 +62,6 @@ export const useAppStore = create<AppState>((set) => ({
   setUser:        (u)    => set({ user: u }),
   setSidebarOpen: (v)    => set({ sidebarOpen: v }),
   setActivePage:  (p)    => set({ activePage: p }),
+  setSimulationEnabled: (v) => set({ simulationEnabled: v }),
+  setSimulatedNodes: (nodes) => set({ simulatedNodes: nodes }),
 }));

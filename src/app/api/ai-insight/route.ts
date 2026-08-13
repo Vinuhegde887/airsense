@@ -67,7 +67,7 @@ Respond ONLY with valid JSON in this exact format:
 }
 
 function generateFallback(
-  latest: { aqi_ppm?: number; pm2_5?: number; pm10?: number; co_ppm?: number; temperature?: number; humidity?: number } | null,
+  latest: { aqi_ppm?: number; pm2_5?: number; pm10?: number; co_ppm?: number; temperature?: number; humidity?: number; pm1_0?: number } | null,
   history: any[],
   allergies: string[],
   weather: any
