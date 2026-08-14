@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Air Quality Dashboard
 
-## Getting Started
+A multi-page Next.js application for visualizing air quality data, routes, and historical trends. Includes map-based views, sensor cards, charts, and simple AI-driven insights.
 
-First, run the development server:
+Key technologies: Next.js, React, Leaflet, Firebase, Recharts, Zustand, Tailwind.
+
+## Quick Start
+
+Prerequisites: Node.js (18+ recommended) and npm.
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run in development:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build for production:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment / Firebase
 
-## Learn More
+The app uses Firebase for data. Provide your Firebase config (API key, project ID, etc.) via environment variables or by updating `src/lib/firebase.ts` with your project values.
 
-To learn more about Next.js, take a look at the following resources:
+Common env vars to set in a `.env.local` file:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `NEXT_PUBLIC_FIREBASE_API_KEY`
+- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
+- `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
+- `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
+- `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
+- `NEXT_PUBLIC_FIREBASE_APP_ID`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure (high level)
 
-## Deploy on Vercel
+- `app/` — Next.js app routes and pages
+- `src/components/` — UI components (maps, charts, cards)
+- `src/lib/` — helpers (e.g., `aqi.ts`, `firebase.ts`, `routeRisk.ts`)
+- `src/hooks/` — custom hooks
+- `src/store/` — global state (Zustand)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Notable files:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/lib/firebase.ts` — Firebase initialization and config
+- `src/app/api/weather/route.ts` — weather API route
+- `src/app/api/ai-insight/route.ts` — AI insight route
+
+## Notes
+
+- Dev server runs at http://localhost:3000 by default.
+- Use the provided API routes for server-side data requests.
+
+## Contributing
+
+Feel free to open issues or PRs. For local changes, run the dev server and test UI flows.
+
+---
+Updated README with project overview and run instructions.
